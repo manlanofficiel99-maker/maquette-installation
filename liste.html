@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Liste des invités</title>
+<link rel="icon" href="images/icone.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="tete"><a class="logo" href="index.html" id="logo" aria-label="Retour à l'invitation"></a><a class="retour" href="index.html">Voir l'invitation</a></header>
+<main class="bande"><div class="gestion">
+  <h1>Liste des invités</h1>
+  <form id="acces" method="post" novalidate>
+    <div class="champ"><label for="code">Code (obligatoire)</label><input id="code" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="err-code"><p class="erreur" id="err-code"></p></div>
+    <button class="btn plein large" type="submit">Voir la liste</button>
+    <p id="indice" hidden></p>
+  </form>
+  <div id="enligne" class="enligne" hidden>
+    <p>Les réponses de tous les invités arrivent dans un tableau Google privé. Connectez-vous avec le compte Google qui y a accès.</p>
+    <a class="btn plein" id="tableau" target="_blank" rel="noopener noreferrer">Ouvrir la liste</a>
+  </div>
+  <section id="liste" class="gestion" tabindex="-1" hidden>
+    <dl class="chiffres" id="chiffres"></dl>
+    <table><thead><tr><th>Nom</th><th>Réponse</th><th>Personnes</th><th class="mobile-non">Priorité</th></tr></thead><tbody id="lignes"></tbody></table>
+    <p id="note"></p>
+    <div class="outils"><button class="btn plein" id="export" type="button">Télécharger pour Excel</button></div>
+  </section>
+</div></main>
+<script src="config.js?v=1"></script>
+<script src="liste.js?v=1"></script>
+</body>
+</html>

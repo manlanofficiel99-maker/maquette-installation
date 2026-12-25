@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- À changer pour chaque client : ces lignes font l'aperçu du lien dans WhatsApp -->
+<title>Installation de la maire de Laafitenga</title>
+<meta name="description" content="Samedi 15 mai 2027, à la mairie. Votre place, le programme et l'itinéraire.">
+<meta property="og:title" content="Installation de la maire de Laafitenga">
+<meta property="og:description" content="Samedi 15 mai 2027, à la mairie. Votre place, le programme et l'itinéraire.">
+<meta property="og:image" content="https://manlanofficiel99-maker.github.io/maquette-installation/images/apercu.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<!-- Fin des lignes à changer -->
+<meta name="theme-color" content="#c9b6ff">
+<link rel="icon" href="images/icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="voile-texte">
+  <p class="voile-haut" id="voile-haut"></p>
+  <div class="plan" aria-hidden="true"><svg id="plan"></svg></div>
+  <div class="voile-bas"><p id="voile-texte" aria-live="polite"></p><button class="btn vif" id="ouvrir" type="button">Prendre ma place</button></div>
+  <i class="onde" id="onde" aria-hidden="true"></i>
+</div>
+
+<header class="tete">
+  <a class="logo" href="#accueil" id="logo" aria-label="Accueil"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span><span class="vh">Ouvrir le menu</span></button>
+  <nav id="menu" aria-label="Menu principal">
+    <button class="fermer" id="fermer" type="button"><span aria-hidden="true">×</span><span class="vh">Fermer le menu</span></button>
+    <a href="#question">Votre priorité</a><a href="#programme">Programme</a><a href="#pratique">Pratique</a><a href="#lieu">Lieu</a>
+    <a class="btn plein" href="#reponse">Répondre</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="accueil" id="accueil">
+  <svg class="rangs" id="rangs" aria-hidden="true"></svg>
+  <div class="titre"><p class="type" id="type"></p><h1 id="prenom"></h1><p class="fonction" id="fonction"></p></div>
+  <div class="infos">
+    <p class="pour" id="pour"></p>
+    <p class="date" id="date"></p>
+    <p id="attente"></p>
+    <p class="actions"><a class="btn plein" href="#reponse">Je réponds</a><a class="btn trait" href="#programme">Le programme</a></p>
+  </div>
+  <div class="tirage"><img id="photo-accueil" width="1000" height="1530"></div>
+</section>
+
+<section class="bande mot" id="mot-section">
+  <h2 id="titre-mot"></h2>
+  <div class="mot-texte"><p id="mot"></p><p class="signe" id="organisateur"></p></div>
+</section>
+
+<section class="question" id="question">
+  <img id="photo-salle" loading="lazy" width="1200" height="1395">
+  <div class="bande">
+    <h2 id="question-titre"></h2><p id="question-texte"></p>
+    <div class="priorites" id="priorites" role="group" aria-labelledby="question-titre"></div>
+    <p class="note" id="priorite-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="bande programme" id="programme">
+  <div class="prog-tete"><div><h2>Le samedi 15 mai</h2></div><button class="btn trait" id="agenda" type="button">Ajouter à mon agenda</button></div>
+  <div class="course" id="course"><div class="fil" aria-hidden="true"></div><ol class="etapes" id="etapes"></ol></div>
+</section>
+
+<section class="bande pratique" id="pratique">
+  <h2>Avant de venir</h2>
+  <dl id="conseils"></dl>
+</section>
+
+<section class="lieu" id="lieu">
+  <div class="bande">
+    <h2>Où ça se passe</h2>
+    <p class="gros" id="lieu-nom"></p><p id="lieu-adresse"></p><p id="lieu-repere"></p>
+    <a class="btn plein" id="itineraire" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
+  </div>
+  <iframe id="carte" title="Carte Google Maps du lieu" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+</section>
+
+<section class="bande reponse" id="reponse">
+  <div class="reponse-texte"><h2>On vous garde une place ?</h2><p>Répondez <b id="limite"></b>. Vous recevrez aussitôt le chevalet à votre nom, à montrer à l'entrée ou à mettre en statut.</p></div>
+  <form id="formulaire" method="post" novalidate>
+    <div class="champ"><label for="nom">Votre nom (obligatoire)</label>
+      <input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="erreur" id="err-nom"></p></div>
+    <fieldset class="champ"><legend>Votre réponse (obligatoire)</legend>
+      <div class="choix"><label><input type="radio" name="vient" value="oui" required aria-describedby="err-vient"> Je serai là</label><label><input type="radio" name="vient" value="non" required aria-describedby="err-vient"> Je ne pourrai pas</label></div>
+      <p class="erreur" id="err-vient"></p></fieldset>
+    <div class="champ" id="bloc-nombre"><label for="nombre">Nombre de personnes, vous compris</label>
+      <select id="nombre" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="champ" id="bloc-priorite"><label for="qualite">Votre priorité pour la commune</label><select id="qualite" name="qualite"></select></div>
+    <div class="champ"><label for="message">Quartier, service ou association (facultatif)</label><input id="message" name="message" maxlength="120"></div>
+    <div class="vh" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+    <button class="btn plein large" id="envoyer" type="submit">Envoyer ma réponse</button>
+  </form>
+  <div class="merci" id="merci" tabindex="-1" hidden>
+    <h3 id="merci-titre"></h3>
+    <canvas id="passe" width="1080" height="1350" role="img"></canvas>
+    <p id="merci-texte"></p>
+    <a class="btn plein large" id="merci-wa" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
+    <button class="btn trait large" id="garder" type="button">Enregistrer mon chevalet</button>
+    <button class="btn trait large" id="modifier" type="button">Modifier ma réponse</button>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="pied">
+    <div><p class="gros" id="pied-noms"></p><p id="pied-date"></p></div>
+    <nav aria-label="Pied de page"><h2>L'invitation</h2><a href="#programme">Programme</a><a href="#lieu">Itinéraire</a><a href="#reponse">Répondre</a></nav>
+    <div><h2>Contact</h2><a id="contact" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a><a href="liste.html">Liste des invités</a></div>
+  </div>
+  <p class="petit" id="signe">Invitation créée par <span id="signature"></span></p>
+  <p class="petit" id="demo" hidden>Exemple de démonstration : commune, personnes, lieu et numéros fictifs, sans lien avec un parti. La carte montre un endroit au hasard. Photos Unsplash (Raymond Owusu-Afriyie, Sydney Sibanda) : les personnes n'ont aucun lien avec cet exemple.</p>
+</footer>
+<nav class="barre" id="barre" aria-label="Accès rapide"><a href="#reponse">Je réponds</a><a href="#lieu">Itinéraire</a><a href="#programme">Programme</a></nav>
+<noscript><p class="bande">Activez JavaScript pour afficher cette invitation.</p></noscript>
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
